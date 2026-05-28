@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example

@@ -1,0 +1,141 @@
+title: "Software Development Life Cycle"
+subtitle: "Standard SDLC Phases"
+layout:
+  direction: TB
+  type: flowchart
+  nodeSpacing: 100
+  rankSpacing: 140
+theme: light
+
+nodes:
+  planning:
+    label: "Planning"
+    type: ellipse
+    description: "- Define project scope\n- Feasibility analysis\n- Resource allocation"
+    descriptionPosition: right
+    style:
+      fill: "#d0bfff"
+      stroke: "#6741d9"
+
+  requirements:
+    label: "Requirements\nAnalysis"
+    description: "- Gather stakeholder needs\n- Document functional specs\n- Define acceptance criteria"
+    descriptionPosition: right
+    style:
+      fill: "#a5d8ff"
+      stroke: "#1971c2"
+
+  design:
+    label: "System\nDesign"
+    description: "- Architecture decisions\n- Tech stack selection\n- Data modeling"
+    descriptionPosition: right
+    style:
+      fill: "#a5d8ff"
+      stroke: "#1971c2"
+
+  implementation:
+    label: "Implementation"
+    description: "- Write code\n- Code reviews\n- Unit tests"
+    descriptionPosition: right
+    style:
+      fill: "#b2f2bb"
+      stroke: "#2b8a3e"
+
+  testing:
+    label: "Testing"
+    description: "- Integration testing\n- QA validation\n- Performance testing"
+    descriptionPosition: right
+    style:
+      fill: "#ffec99"
+      stroke: "#e67700"
+
+  review:
+    label: "Pass QA?"
+    type: diamond
+    style:
+      fill: "#ffec99"
+      stroke: "#e67700"
+
+  deployment:
+    label: "Deployment"
+    description: "- Staging rollout\n- Production release\n- Smoke tests"
+    descriptionPosition: right
+    style:
+      fill: "#c3fae8"
+      stroke: "#087f5b"
+
+  maintenance:
+    label: "Maintenance\n& Monitoring"
+    description: "- Bug fixes\n- Performance monitoring\n- User feedback"
+    descriptionPosition: right
+    style:
+      fill: "#c3fae8"
+      stroke: "#087f5b"
+
+  end:
+    label: "Next Iteration"
+    type: ellipse
+    style:
+      fill: "#d0bfff"
+      stroke: "#6741d9"
+
+edges:
+  - from: planning
+    to: requirements
+  - from: requirements
+    to: design
+  - from: design
+    to: implementation
+  - from: implementation
+    to: testing
+  - from: testing
+    to: review
+  - from: review
+    to: deployment
+    label: "Yes"
+  - from: review
+    to: implementation
+    label: "No"
+    style:
+      strokeStyle: dashed
+      stroke: "#c92a2a"
+  - from: deployment
+    to: maintenance
+  - from: maintenance
+    to: end
+  - from: end
+    to: planning
+    label: "Iterate"
+    style:
+      strokeStyle: dashed
+      stroke: "#6741d9"
+
+annotations:
+  - text: "1. Discovery"
+    near: planning
+    anchor: left
+    offset: {x: -60, y: 20}
+    style:
+      fontSize: 22
+      stroke: "#6741d9"
+  - text: "2. Build"
+    near: implementation
+    anchor: left
+    offset: {x: -60, y: 10}
+    style:
+      fontSize: 22
+      stroke: "#2b8a3e"
+  - text: "3. Validate"
+    near: testing
+    anchor: left
+    offset: {x: -60, y: 10}
+    style:
+      fontSize: 22
+      stroke: "#e67700"
+  - text: "4. Deliver"
+    near: deployment
+    anchor: left
+    offset: {x: -60, y: 10}
+    style:
+      fontSize: 22
+      stroke: "#087f5b"

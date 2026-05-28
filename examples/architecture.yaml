@@ -1,0 +1,92 @@
+title: "Microservices Architecture"
+layout:
+  direction: LR
+  type: architecture
+  nodeSpacing: 100
+  rankSpacing: 200
+theme: light
+
+nodes:
+  client:
+    label: "Client App"
+    type: rectangle
+    style:
+      fill: "#a5d8ff"
+      stroke: "#1971c2"
+
+  gateway:
+    label: "API Gateway"
+    type: rectangle
+    style:
+      fill: "#ffec99"
+      stroke: "#e67700"
+
+  auth:
+    label: "Auth Service"
+    type: rectangle
+    style:
+      fill: "#ffc9c9"
+      stroke: "#c92a2a"
+
+  api:
+    label: "Core API"
+    type: rectangle
+    style:
+      fill: "#b2f2bb"
+      stroke: "#2b8a3e"
+
+  worker:
+    label: "Background\nWorker"
+    type: rectangle
+    style:
+      fill: "#b2f2bb"
+      stroke: "#2b8a3e"
+
+  database:
+    label: "PostgreSQL"
+    type: rectangle
+    style:
+      fill: "#d0bfff"
+      stroke: "#6741d9"
+
+  cache:
+    label: "Redis Cache"
+    type: rectangle
+    style:
+      fill: "#c3fae8"
+      stroke: "#087f5b"
+
+  queue:
+    label: "Message Queue"
+    type: rectangle
+    style:
+      fill: "#c3fae8"
+      stroke: "#087f5b"
+
+edges:
+  - from: client
+    to: gateway
+    label: "HTTPS"
+  - from: gateway
+    to: auth
+    label: "Validate"
+  - from: gateway
+    to: api
+  - from: api
+    to: database
+  - from: api
+    to: cache
+  - from: api
+    to: queue
+  - from: queue
+    to: worker
+  - from: worker
+    to: database
+
+groups:
+  backend:
+    label: "Backend Services"
+    nodes: [api, worker]
+  data:
+    label: "Data Layer"
+    nodes: [database, cache, queue]

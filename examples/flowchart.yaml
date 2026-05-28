@@ -1,0 +1,69 @@
+title: "Drug Price Lookup Flow"
+layout:
+  direction: TB
+  type: flowchart
+  nodeSpacing: 80
+  rankSpacing: 120
+theme: light
+
+nodes:
+  user_input:
+    label: "User Enters\nDrug + ZIP"
+    type: rectangle
+    style:
+      fill: "#a5d8ff"
+      stroke: "#1971c2"
+
+  validate:
+    label: "Validate\nInput"
+    type: rectangle
+
+  cache_check:
+    label: "Cache?"
+    type: diamond
+    style:
+      fill: "#ffec99"
+      stroke: "#e67700"
+
+  fetch_api:
+    label: "Fetch from\nPricing API"
+    type: rectangle
+    style:
+      fill: "#b2f2bb"
+      stroke: "#2b8a3e"
+
+  return_cached:
+    label: "Return\nCached Data"
+    type: rectangle
+    style:
+      fill: "#b2f2bb"
+      stroke: "#2b8a3e"
+
+  format:
+    label: "Format\nResults"
+    type: rectangle
+
+  display:
+    label: "Display to\nUser"
+    type: ellipse
+    style:
+      fill: "#d0bfff"
+      stroke: "#6741d9"
+
+edges:
+  - from: user_input
+    to: validate
+  - from: validate
+    to: cache_check
+  - from: cache_check
+    to: fetch_api
+    label: "Miss"
+  - from: cache_check
+    to: return_cached
+    label: "Hit"
+  - from: fetch_api
+    to: format
+  - from: return_cached
+    to: format
+  - from: format
+    to: display
